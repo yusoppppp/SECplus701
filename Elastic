@@ -1,0 +1,31 @@
+!@elastic
+root
+C1sc0123	
+systemctl restart elasticsearch.service
+ip addr
+
+!@GUI elastic
+http://208.8.8.133:5601
+admin
+C1sc0123
+
+conf t
+int g1
+no shut
+ip addr dhcp
+end
+show ip int bri
+
+
+conf t
+logging on 
+logging host 208.8.8.133 elastic transport udp port 9001
+logging trap informational
+end
+
+
+no authentication failed on json 
+login on-failure log
+login on-success log
+end
+
